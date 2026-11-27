@@ -1,0 +1,112 @@
+{% extends 'shared/base.html' %}
+{% load static %}
+{% block content %}
+      <!-- Start Profile Details Section -->
+      <div class="profile">
+        <!-- Start Profile Personal Data Section -->
+        <div class="profile-data">
+          <div class="profile_img">
+            <div class="image">
+              <!-- Profile Image -->
+                {% if object.profile_picture %}
+                    <img src="{{ object.profile_picture }}" alt="img8" />
+                {% else %}
+                    <img src="{% static 'images/person.png' %}" alt="img8" />
+                {% endif %}
+            </div>
+          </div>
+          <div class="personal">
+            <div class="edit">
+              <!-- User Username -->
+              <p>{{ object.get_full_name }}</p>
+              {% if object.user == request.user %}  
+              <!-- Link to Edit Profile Page -->
+              <a href="{% url 'accounts:edit' object.user.pk %}">
+                <img
+                  class="edit-img"
+                  src="{% static 'images/edit-pen-icon-6.jpg' %}"
+                  alt="edit button"
+                />
+              </a>
+
+              <!-- Link to Delete Profile Page -->
+              <a href="{% url 'accounts:delete' object.user.pk %}">
+                <img
+                  class="bin-img"
+                  src="{% static 'images/icon-remove-22.jpg' %}"
+                  alt="bin button"
+                />
+              </a>
+              {% endif %}  
+              <!-- End IF the viewer is the owner of the profile -->
+            </div>
+            <div class="data">
+              <!-- Total Number of Photos by the User -->
+              <span>{{ total_photos }}</span>
+              <p>photos</p>
+
+              <!-- Total Number of Pets owned by the User -->
+              <span>{{ total_pets }}</span>
+              <p>pets</p>
+
+              <!-- Total Number of Likes for the User -->
+              <span>{{ total_likes }}</span>
+              <p>likes</p>
+            </div>
+            <!-- User Email Address -->
+            <p class="email">{{ object.user.email }}</p>
+          
+          </div>
+        </div>
+        <!-- End Profile Personal Data Section -->
+
+        <!-- Start Pets Data Section -->
+        <div class="pets">
+          <div class="statuses">
+            <!-- Start 1st Pet Details Page -->
+              {% for pet in object.user.pets.all %}
+            <!-- Link to First Pet Details Page -->
+                    <a href="{% url 'pets:details' pet.slug %}">
+                      <div class="head-pet">
+                        <div class="status">
+                          <div class="image">
+                            <!-- Pet Image -->
+                            <img
+                              src="{{ pet.pet_photo }}"
+                              alt="pet img"
+                            />
+                          </div>
+                        </div>
+                        <!-- Pet Name -->
+                        <p>{{ pet.name }}</p>
+                      </div>
+                    </a>
+              {% endfor %} 
+                </div>
+            </div>
+        <!-- End Pets Data Section -->
+
+        <!-- Start Last Uploaded Photos Section -->
+        <div class="pet-photos">
+          {% for photo in object.user.photo_set.all %}
+          <a href="{% url 'photos:details' photo.pk %}">
+            <!-- Pet Photo -->
+            <img
+              src="{{ photo.photo_url.url }}"
+              alt="pet img"
+            />
+          </a>
+        <!-- End Last Uploaded Photos Section -->
+
+        <!-- IF NO Posts Show No Post Image -->
+        {% empty %}
+        <img
+          class="no-posts"
+          src="{% static 'images/no_posts.png'  %}"
+          alt="no posts"
+        />
+        {% endfor %}
+      </div>
+
+      <!-- End Profile Details Section -->
+{% endblock %}
